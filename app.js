@@ -1122,6 +1122,7 @@ async function applyTheme() {
   document.documentElement.dataset.theme = t === 'dark' || (t === 'auto' && sysDark.matches) ? 'dark' : 'light';
   $('theme').value = t;
   await applyInk();
+  await applyAccent();
 }
 $('theme').onchange = run(async () => { const t = $('theme').value; await write(s => s('kv').put(t, 'theme')); await applyTheme(); });
 sysDark.addEventListener('change', () => applyTheme().catch(() => {}));
@@ -1147,6 +1148,30 @@ async function applyAccent() {
   // 밝은 강조색 위에는 검은 글씨
   root.setProperty('--on-accent', r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#222222' : '#ffffff');
   $('accent').value = c;
+  tint([r, g, b], root);
+}
+// 고른 색 하나에서 상자, 줄, 테두리, 글씨 링크 색을 모두 만들어 앱 전체가 한 계열이 되게 함
+function tint(rgb, root) {
+  const [r, g, b] = rgb.map(v => v / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo, L = (hi + lo) / 2;
+  const h = !d ? 0 : 60 * (hi === r ? ((g - b) / d + 6) % 6 : hi === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  const s = d ? d / (1 - Math.abs(2 * L - 1)) : 0;
+  const mix = (sat, l) => [0, 8, 4].map(n => { const k = (n + h / 30) % 12, a = sat * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); });
+  const lum = c => c.map(v => v / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+  const gap = (a, z) => { const [x, y] = [lum(a), lum(z)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  // 바탕과 충분히 차이 날 때까지 진하게(밝게) 해서 글씨가 늘 읽히게 함
+  const read = (sat, l, step, on, min) => { let c = mix(sat, l); while (gap(c, on) < min && l > .05 && l < .95) c = mix(sat, l += step); return c; };
+  const dark = isDark(), put = (k, c, a) => root.setProperty(k, a ? `rgba(${c},${a})` : `rgb(${c})`), S = max => Math.min(s, max);
+  const soft = dark ? mix(S(.08), .225) : mix(S(.38), .95), night = mix(S(.18), .225);
+  put('--soft', soft);
+  put('--bd', dark ? mix(S(.09), .3) : mix(S(.32), .875));
+  put('--line', dark ? mix(S(.3), .7) : mix(S(.34), .57), dark ? .2 : .28);
+  put('--line2', dark ? mix(S(.3), .7) : mix(S(.34), .57), .17);
+  put('--mu', dark ? read(S(.18), .69, .02, soft, 5) : read(S(.14), .41, -.02, soft, 4.8));
+  put('--pale', read(S(.65), .76, .02, night, 6));
+  put('--link', dark ? read(S(.65), .76, .02, soft, 6) : read(S(.54), .36, -.02, soft, 5.5));
+  for (const [k, l, x] of [['--sf', .175, .08], ['--sh', .118, .09]]) {
+    if (!dark) root.removeProperty(k); else root.setProperty(k, k === '--sh' ? mix(S(x), l).join() : `rgb(${mix(S(x), l)})`);
+  }
 }
 $('accent').onchange = run(async () => { const c = $('accent').value; await write(s => s('kv').put(c, 'accent')); await applyAccent(); });
 $('accentClear').onclick = run(async () => { await write(s => s('kv').delete('accent')); await applyAccent(); });
@@ -2135,6 +2160,7 @@ const VERSIONS = [
   '설정을 접지 않고 한 화면에',
   '일기 쓸 때 커서가 줄을 넘지 않게',
   '설정을 분류별 상자로 나눔',
+  '버튼·날짜 색을 고르면 앱 전체 색이 함께 바뀜',
 ];
 $('verNow').textContent = VERSIONS.length + ' (시험용)';
 for (const v of [...VERSIONS].reverse()) {
