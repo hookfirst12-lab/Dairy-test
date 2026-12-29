@@ -1,0 +1,1 @@
+{"name": "여느 날 시험", "short_name": "여느 날 시험", "start_url": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#f2b3c2", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}, {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}

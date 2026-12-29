@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; media-src blob:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="여느 날 시험">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>여느 날 시험</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<section id="lock">
+  <h1>여느 날 시험</h1>
+  <p id="lockMsg"></p>
+  <input id="pw" type="password" placeholder="비밀번호">
+  <input id="pw2" type="password" placeholder="비밀번호 다시 입력" hidden>
+  <button id="unlock">열기</button>
+  <button id="noPw" class="sub" hidden>비밀번호 없이 쓰기</button>
+  <label class="btn sub">백업 파일 불러오기<input class="restore" type="file" hidden></label>
+</section>
+
+<section id="cal" hidden>
+  <button id="newVer" class="notice" hidden>✨ 새 버전이 도착했어요. 눌러서 적용하기</button>
+  <button id="remind" class="notice" hidden>💾 백업한 지 일주일이 넘었어요. 눌러서 백업하기</button>
+  <button id="past" class="notice" hidden></button>
+  <div id="topRow"><div id="ddays"></div><button id="today" aria-label="오늘로 가기">오늘</button></div>
+  <div id="stage"><div class="card">
+  <header>
+    <button id="prev" aria-label="이전 달">‹</button>
+    <h2><button id="month" aria-label="연도와 달 고르기"></button></h2>
+    <button id="next" aria-label="다음 달">›</button>
+    <button id="openSearch" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <button id="openSet" aria-label="설정"><svg viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="2.6"/><circle cx="9" cy="17" r="2.6"/></svg></button>
+  </header>
+  <div class="grid week"><b>일</b><b>월</b><b>화</b><b>수</b><b>목</b><b>금</b><b>토</b></div>
+  <div class="pages"><div class="grid days" id="days"></div></div>
+  </div></div>
+  <button id="preview"><img id="pvImg" alt="" hidden><span><b id="pvDate"></b><span id="pvText"></span></span></button>
+</section>
+
+<div id="dim" hidden></div>
+<section id="editor" role="dialog" aria-label="일기 쓰기" hidden>
+  <header><span id="status"></span><h2 id="dateTitle"></h2><button id="save">완료</button></header>
+  <div id="moods"></div>
+  <button id="undo" class="mini" disabled>↶ 글 되돌리기</button>
+  <textarea id="text" placeholder="오늘은 어떤 하루였나요?"></textarea>
+  <div id="tagBar" class="tags"></div>
+  <label class="btn">사진·영상 추가<input id="files" type="file" accept="image/*,video/*" multiple hidden></label>
+  <div id="media"></div>
+  <button id="del" class="sub">이 날 일기 삭제</button>
+</section>
+
+<section id="stats" hidden>
+  <header><button id="closeStats">닫기</button><h2><button id="statTitle"></button></h2><span></span></header>
+  <header><button id="statPrev">‹ 이전 달</button><h2></h2><button id="statNext">다음 달 ›</button></header>
+  <div id="bars"></div>
+</section>
+
+<section id="search" hidden>
+  <header><button id="closeSearch">닫기</button><h2>일기 검색</h2><span></span></header>
+  <input id="q" type="search" placeholder="예: 바다 또는 #여행">
+  <div id="tagList" class="tags"></div>
+  <p id="found"></p>
+  <div id="results"></div>
+</section>
+
+<section id="gallery" hidden>
+  <header><button id="closeGallery">닫기</button><h2><button id="galTitle"></button></h2><span></span></header>
+  <header><button id="galPrev">‹ 이전 달</button><h2></h2><button id="galNext">다음 달 ›</button></header>
+  <p id="galMsg"></p>
+  <div id="galGrid"></div>
+</section>
+
+<section id="trash" hidden>
+  <header><button id="closeTrash">닫기</button><h2>휴지통</h2><span></span></header>
+  <p id="trashMsg"></p>
+  <div id="trashList"></div>
+  <button id="emptyTrash" class="sub">휴지통 비우기</button>
+</section>
+
+<section id="settings" hidden>
+  <header><button id="closeSet">닫기</button><h2>설정 (시험용)</h2><span></span></header>
+
+  <h3>꾸미기</h3>
+  <div class="group">
+    <div class="bgrow"><span>배경</span><label class="mini strong">내 사진 고르기<input id="bgFile" type="file" accept="image/*" hidden></label><div id="bgList"></div></div>
+    <div class="row"><label for="ink">글자색</label><button id="inkClear" class="mini">기본값</button><input id="ink" type="color" value="#222222"></div>
+    <div class="row"><label for="accent">버튼·날짜 색</label><button id="accentClear" class="mini">기본값</button><input id="accent" type="color" value="#f2b3c2"></div>
+    <div class="row"><label for="font">글꼴</label><select id="font"><option value="">고딕</option><option value="serif">명조</option></select></div>
+    <div class="row"><label for="size">글자 크기</label><select id="size"><option value="14">작게</option><option value="16">보통</option><option value="18">크게</option><option value="20">아주 크게</option></select></div>
+  </div>
+
+  <h3>기록</h3>
+  <div class="group">
+    <button id="openDday" class="row go">기념일</button>
+    <div id="ddayBox" class="inner" hidden>
+      <input id="ddName" type="text" maxlength="12" placeholder="이름 (예: 우리 사귄 날)">
+      <input id="ddDate" type="date" aria-label="날짜">
+      <select id="ddType" aria-label="종류"><option value="count">며칠째 (시작일이 1일)</option><option value="dday">디데이 (남은 날)</option></select>
+      <button id="ddAdd">기념일 추가</button>
+      <button id="ddCancel" class="sub" hidden>수정 취소</button>
+      <p>눌러서 수정할 수 있어요. 위의 2개가 달력에 표시돼요.</p>
+      <div id="ddList"></div>
+    </div>
+    <button id="openStats" class="row go">월별 기분 통계</button>
+    <label class="row switch"><span>사진을 원본으로 저장<small id="origHint"></small></span><input id="orig" type="checkbox"><i></i></label>
+    <button id="openGallery" class="row go">사진 모아보기</button>
+    <button id="openTrash" class="row go">휴지통</button>
+  </div>
+
+  <h3>잠금</h3>
+  <div class="group">
+    <label class="row switch"><span>비밀번호 사용<small id="pwHint"></small></span><input id="togglePw" type="checkbox"><i></i></label>
+    <button id="openPw" class="row go">비밀번호 변경</button>
+    <div id="pwBox" class="inner" hidden>
+      <input id="pwOld" type="password" placeholder="지금 비밀번호">
+      <input id="pwNew" type="password" placeholder="새 비밀번호 (1자 이상)">
+      <input id="pwNew2" type="password" placeholder="새 비밀번호 다시 입력">
+      <button id="changePw">변경하기</button>
+    </div>
+    <button id="lockNow" class="row go">지금 잠그기</button>
+  </div>
+
+  <h3>백업</h3>
+  <div class="group">
+    <button id="backup" class="row go">백업 파일 만들기</button>
+    <div class="inner" id="shareBox"><button id="share" hidden></button></div>
+    <label class="row go">백업 파일 불러오기<input class="restore" type="file" hidden></label>
+    <button id="exportText" class="row go"><span>글만 텍스트 파일로 내보내기<small>앱 없이도 읽을 수 있어요</small></span></button>
+  </div>
+  <p id="keep"></p>
+
+  <h3>앱 정보</h3>
+  <div class="group">
+    <button id="openVer" class="row go"><span>버전 <b id="verNow"></b></span></button>
+    <div id="verBox" class="inner" hidden><ol id="verList" reversed></ol></div>
+    <button id="checkVer" class="row go"><span>업데이트 확인<small id="verMsg"></small></span></button>
+  </div>
+</section>
+<div id="viewer" hidden>
+  <div id="vStage"></div>
+  <button id="vClose" aria-label="닫기">✕</button>
+  <button id="vPrev" aria-label="이전">‹</button>
+  <button id="vNext" aria-label="다음">›</button>
+  <button id="vDay"></button>
+</div>
+<div id="jump" class="cover" hidden>
+  <div class="sheet" role="dialog" aria-label="연도와 달 고르기">
+    <div class="jy"><button id="jPrev" aria-label="이전 해">‹</button><select id="jYear" aria-label="연도"></select><button id="jNext" aria-label="다음 해">›</button></div>
+    <div id="jMonths"></div>
+    <div class="jb"><button id="jToday">이번 달로</button><button id="jClose" class="sub">닫기</button></div>
+  </div>
+</div>
+<div id="ask" class="cover" hidden>
+  <form>
+    <p id="askMsg"></p>
+    <input id="askPw" type="password" placeholder="백업할 때의 비밀번호">
+    <button type="submit">확인</button>
+    <button type="button" id="askCancel" class="sub">취소</button>
+  </form>
+</div>
+<div id="wait" class="cover" hidden><p id="waitMsg" role="status"></p></div>
+<script src="app.js"></script>
+</body>
+</html>
