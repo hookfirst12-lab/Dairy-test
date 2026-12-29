@@ -412,3 +412,8 @@ section>header>#save{background:var(--accent,#f2b3c2);color:var(--on-accent,#222
 .jb{gap:0;border-top:1px solid var(--line);padding-top:6px}
 .jb button,.jb button.sub{height:44px;padding:0;background:none;color:var(--link);font-size:15px;font-weight:600}
 .jb button.sub{color:var(--mu);font-weight:500}
+
+/* ----- Face ID로 열기 ----- */
+#lock.face #unlock{background:none;color:var(--link);font-weight:600}
+#lock.face #faceOpen{margin-bottom:14px}
+#faceBox p{margin:0;font-size:13px;line-height:1.5;color:var(--mu)}
