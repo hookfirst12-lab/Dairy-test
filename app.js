@@ -2134,6 +2134,7 @@ const VERSIONS = [
   '달력과 미리보기에 연한 줄, 연·월 고르는 창을 간결하게',
   '설정을 접지 않고 한 화면에',
   '일기 쓸 때 커서가 줄을 넘지 않게',
+  '설정을 분류별 상자로 나눔',
 ];
 $('verNow').textContent = VERSIONS.length + ' (시험용)';
 for (const v of [...VERSIONS].reverse()) {

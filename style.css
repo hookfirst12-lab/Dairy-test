@@ -382,18 +382,19 @@ section>header>#save{background:var(--accent,#f2b3c2);color:var(--on-accent,#222
 #del{background:none;color:#c23a2a;font-size:14px;padding:8px;align-self:center}
 :root[data-theme=dark] #del{color:#ff9d90}
 
-/* ----- 설정: 작은 제목과 얇은 줄로만 나눔 ----- */
-.sec{padding-bottom:20px;scroll-margin-top:calc(var(--pt) + 52px)}
-#settings .sec h3{margin:0 4px 2px;font:600 13px var(--font,-apple-system,sans-serif);color:var(--link)}
-.sec .group{border:0;border-radius:0;background:none}
+/* ----- 설정: 분류마다 연한 상자 하나 ----- */
+.sec{padding-bottom:28px;scroll-margin-top:calc(var(--pt) + 56px)}
+#sec0{padding-top:8px}
+#settings .sec h3{margin:0 6px 8px;font:700 16px var(--font,-apple-system,sans-serif);color:var(--tx)}
+.sec .group{border:0;border-radius:18px;background:var(--soft)}
 .sec .group>*+*,.sec .group>button.row+*{border-top:1px solid var(--line)}
-.sec .row{padding:8px 4px}
+.sec .row{padding:8px 16px}
 .sec .row.go::after{color:var(--mu);opacity:.6}
-.sec .bgrow{padding:10px 4px 14px}
-.sec .inner{padding:12px;margin-bottom:12px;border-radius:14px;border-top:0!important}
-.sec #shareBox{padding:0;margin:0;background:none}
-.sec #keep{margin:6px 4px 0}
-.mini.strong{background:var(--soft);color:var(--tx)}
+.sec .bgrow{padding:12px 16px 14px}
+.sec .inner{padding:2px 16px 16px;background:none;border-top:0!important}
+.sec #shareBox{padding:0 16px}
+.sec #keep{margin:10px 6px 0}
+.mini.strong{background:var(--sf);color:var(--tx)}
 #settings{background:rgba(var(--sh),.97)}
 #search,#stats,#gallery,#trash{background:rgba(var(--sh),.97)}
 
