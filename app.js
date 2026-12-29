@@ -884,6 +884,7 @@ async function openDay(d, from) {
   resetUndo(e.text);
   drawMedia();
   show('editor');
+  fitLines();
   $('editor').scrollTop = 0;
   showMood();
   popEditor(true);
@@ -1198,6 +1199,18 @@ $('openLic').onclick = run(async () => {
   box.hidden = !box.hidden;
   if (!box.hidden && !box.textContent) box.textContent = await (await fetch('font-license.txt')).text();
 });
+// 아이폰 커서는 '윗줄 글자 아래끝 ~ 이 줄 글자 아래끝'이라, 공책 줄을 글자 아래끝에 맞춰야 커서가 줄을 넘지 않음
+function fitLines() {
+  const cs = getComputedStyle($('text')), box = document.createElement('div'), ch = document.createElement('span');
+  Object.assign(box.style, { position: 'absolute', top: 0, left: 0, visibility: 'hidden', fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, lineHeight: cs.lineHeight });
+  ch.textContent = 'x';
+  box.append(ch);
+  document.body.append(box);
+  const gap = Math.floor(box.getBoundingClientRect().bottom - ch.getBoundingClientRect().bottom);
+  box.remove();
+  $('text').style.backgroundPositionY = -Math.max(-4, Math.min(8, gap)) + 'px';
+}
+document.fonts.addEventListener('loadingdone', fitLines);
 async function applyFont() {
   const font = await get('kv', 'font') || '', size = await get('kv', 'size') || '16';
   const root = document.documentElement.style;
@@ -1213,6 +1226,7 @@ async function applyFont() {
   $('fontNow').textContent = mine ? mine[1] : font ? '명조' : '기본 (고딕)';
   $('fontMsg').textContent = '';
   $('size').value = size;
+  fitLines();
 }
 $('size').onchange = run(async () => {
   const v = $('size').value;
@@ -2119,6 +2133,7 @@ const VERSIONS = [
   '화면을 깔끔하게 정리',
   '달력과 미리보기에 연한 줄, 연·월 고르는 창을 간결하게',
   '설정을 접지 않고 한 화면에',
+  '일기 쓸 때 커서가 줄을 넘지 않게',
 ];
 $('verNow').textContent = VERSIONS.length + ' (시험용)';
 for (const v of [...VERSIONS].reverse()) {
