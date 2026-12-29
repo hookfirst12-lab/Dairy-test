@@ -1111,7 +1111,7 @@ async function applyBg() {
     $('bgList').append(b);
   }
 }
-$('remind').onclick = () => { $('openSet').click(); $('sec3').open = true; };
+$('remind').onclick = () => { $('openSet').click(); $('sec3').scrollIntoView(); };
 
 // ---------- 글자색 ----------
 const sysDark = matchMedia('(prefers-color-scheme: dark)');
@@ -1545,9 +1545,7 @@ $('q').oninput = drawResults;
 $('closeSearch').onclick = () => { all = []; $('results').textContent = ''; show('cal'); };
 
 // 설정 묶음은 하나를 펴면 나머지는 접힘
-const secs = [...document.querySelectorAll('.sec')];
-secs.forEach(x => x.querySelector('summary').addEventListener('click', () => secs.forEach(y => { if (y !== x) y.open = false; })));
-$('openSet').onclick = () => { secs.forEach(x => x.open = false); drawPwMenu(); askKeep().catch(() => {}); $('spaceBox').hidden = true; $('share').hidden = true; show('settings'); };
+$('openSet').onclick = () => { drawPwMenu(); askKeep().catch(() => {}); $('spaceBox').hidden = true; $('share').hidden = true; show('settings'); };
 $('closeSet').onclick = () => show('cal');
 // 오른쪽으로 밀면 닫기 (설정·검색은 달력으로, 나머지는 설정으로)
 for (const [id, close] of [['settings', 'closeSet'], ['search', 'closeSearch'], ['stats', 'closeStats'], ['gallery', 'closeGallery'], ['trash', 'closeTrash']]) {
@@ -2119,6 +2117,8 @@ const VERSIONS = [
   '글꼴 8가지 추가',
   '백업 합치기, 용량 보기',
   '화면을 깔끔하게 정리',
+  '달력과 미리보기에 연한 줄, 연·월 고르는 창을 간결하게',
+  '설정을 접지 않고 한 화면에',
 ];
 $('verNow').textContent = VERSIONS.length + ' (시험용)';
 for (const v of [...VERSIONS].reverse()) {

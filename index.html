@@ -85,7 +85,7 @@
 
 <section id="settings" hidden>
   <header><button id="closeSet">닫기</button><h2>설정 (시험용)</h2><span></span></header>
-  <details class="sec" id="sec0"><summary><span>꾸미기<small>배경, 화면 모드, 색, 글꼴</small></span></summary>
+  <div class="sec" id="sec0"><h3>꾸미기</h3>
   <div class="group">
     <div class="bgrow"><span>배경</span><label class="mini strong">내 사진 고르기<input id="bgFile" type="file" accept="image/*" hidden></label><div id="bgList"></div></div>
     <div class="row"><label for="theme">화면 모드</label><select id="theme"><option value="light">밝게</option><option value="dark">어둡게</option><option value="auto">폰 설정 따라</option></select></div>
@@ -98,8 +98,8 @@
     </div>
     <div class="row"><label for="size">글자 크기</label><select id="size"><option value="14">작게</option><option value="16">보통</option><option value="18">크게</option><option value="20">아주 크게</option></select></div>
   </div>
-  </details>
-  <details class="sec" id="sec1"><summary><span>기록<small>기념일, 기분, 사진 모아보기, 휴지통</small></span></summary>
+  </div>
+  <div class="sec" id="sec1"><h3>기록</h3>
   <div class="group">
     <button id="openDday" class="row go">기념일</button>
     <div id="ddayBox" class="inner" hidden>
@@ -125,8 +125,8 @@
     <button id="openGallery" class="row go">사진 모아보기</button>
     <button id="openTrash" class="row go">휴지통</button>
   </div>
-  </details>
-  <details class="sec" id="sec2"><summary><span>잠금<small>비밀번호</small></span></summary>
+  </div>
+  <div class="sec" id="sec2"><h3>잠금</h3>
   <div class="group">
     <label class="row switch"><span>비밀번호 사용<small id="pwHint"></small></span><input id="togglePw" type="checkbox"><i></i></label>
     <button id="openPw" class="row go">비밀번호 변경</button>
@@ -138,8 +138,8 @@
     </div>
     <button id="lockNow" class="row go">지금 잠그기</button>
   </div>
-  </details>
-  <details class="sec" id="sec3"><summary><span>백업<small>만들기, 불러오기, 텍스트로 내보내기</small></span></summary>
+  </div>
+  <div class="sec" id="sec3"><h3>백업</h3>
   <div class="group">
     <button id="backup" class="row go">백업 파일 만들기</button>
     <div class="inner" id="shareBox"><button id="share" hidden></button></div>
@@ -147,14 +147,14 @@
     <button id="exportText" class="row go"><span>글만 텍스트 파일로 내보내기<small>앱 없이도 읽을 수 있어요</small></span></button>
   </div>
   <p id="keep"></p>
-  </details>
-  <details class="sec" id="sec4"><summary><span>저장 공간<small>사진과 영상 용량</small></span></summary>
+  </div>
+  <div class="sec" id="sec4"><h3>저장 공간</h3>
   <div class="group">
     <button id="openSpace" class="row go"><span>용량 보기<small>사진과 영상이 얼마나 차지하는지 재요</small></span></button>
     <div id="spaceBox" class="inner" hidden></div>
   </div>
-  </details>
-  <details class="sec" id="sec5"><summary><span>앱 정보<small>버전, 업데이트</small></span></summary>
+  </div>
+  <div class="sec" id="sec5"><h3>앱 정보</h3>
   <div class="group">
     <button id="openVer" class="row go"><span>버전 <b id="verNow"></b></span></button>
     <div id="verBox" class="inner" hidden><ol id="verList" reversed></ol></div>
@@ -162,7 +162,7 @@
     <button id="openLic" class="row go">글꼴 저작권</button>
     <pre id="licBox" class="inner" hidden></pre>
   </div>
-  </details>
+  </div>
 </section>
 <div id="viewer" hidden>
   <div id="vStage"></div>
